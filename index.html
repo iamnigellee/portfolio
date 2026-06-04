@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nigel — AI/ML Engineer &amp; Product Leader</title>
+<style>
+  /* === RESET & BASE === */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #0a0a0b;
+    color: #e4e4e7;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* === GRADIENT AMBIENCE === */
+  .ambient-glow-1{
+    position: fixed;
+    top: -40%; left: -20%;
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .ambient-glow-2{
+    position: fixed;
+    bottom: -30%; right: -15%;
+    width: 70vw; height: 70vw;
+    background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* === NAV === */
+  nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(10,10,11,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner{
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo{
+    font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em;
+    color: #fafafa;
+    text-decoration: none;
+  }
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{
+    color: #a1a1aa; text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover{color:#fafafa}
+
+  /* === SECTIONS === */
+  section{
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 100px 24px;
+  }
+
+  /* === HERO === */
+  .hero{
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 120px; padding-bottom: 80px;
+  }
+  .hero-badge{
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem; font-weight: 500;
+    color: #a5b4fc;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+  .hero-badge .dot{
+    width: 7px; height: 7px;
+    background: #818cf8;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1{
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.08; color: #fafafa;
+    margin-bottom: 20px;
+  }
+  .hero h1 span{
+    background: linear-gradient(135deg, #818cf8, #c084fc, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle{
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: #a1a1aa; max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.65;
+  }
+  .hero-cta{
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .btn-primary{
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #6366f1;
+    color: #fff; font-weight: 600; font-size: 0.9rem;
+    padding: 13px 26px; border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover{background:#5558e6;transform:translateY(-1px)}
+  .btn-secondary{
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e4e4e7; font-weight: 600; font-size: 0.9rem;
+    padding: 13px 26px; border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18)}
+
+  /* === SECTION HEADERS === */
+  .section-label{
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #818cf8; margin-bottom: 12px;
+  }
+  .section-title{
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    color: #fafafa; margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .section-desc{
+    color: #a1a1aa; max-width: 560px;
+    font-size: 1.05rem; margin-bottom: 48px;
+    line-height: 1.65;
+  }
+
+  /* === SERVICES === */
+  .services-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .service-card{
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 28px;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover{
+    border-color: rgba(99,102,241,0.3);
+    background: rgba(255,255,255,0.04);
+    transform: translateY(-2px);
+  }
+  .service-card::before{
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover::before{opacity:1}
+  .service-icon{
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+  }
+  .icon-purple{background:rgba(99,102,241,0.15);color:#a5b4fc}
+  .icon-blue{background:rgba(56,189,248,0.12);color:#7dd3fc}
+  .icon-emerald{background:rgba(52,211,153,0.12);color:#6ee7b7}
+  .icon-amber{background:rgba(251,191,36,0.12);color:#fcd34d}
+  .icon-rose{background:rgba(251,113,133,0.12);color:#fda4af}
+  .service-card h3{
+    font-size: 1.1rem; font-weight: 650;
+    color: #fafafa; margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .service-card .price{
+    font-size: 0.85rem; font-weight: 600;
+    color: #818cf8; margin-bottom: 12px;
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  }
+  .service-card p{
+    font-size: 0.9rem; color: #a1a1aa;
+    line-height: 1.6;
+  }
+
+  /* === SKILLS === */
+  .skills-cloud{
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .skill-tag{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 0.875rem; font-weight: 500;
+    color: #d4d4d8;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover{
+    border-color: rgba(99,102,241,0.35);
+    background: rgba(99,102,241,0.08);
+    color: #c7d2fe;
+  }
+
+  /* === CONTACT === */
+  .contact-card{
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 40px; max-width: 600px;
+  }
+  .contact-card p{
+    color: #a1a1aa; font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .contact-email{
+    display: inline-flex; align-items: center; gap: 8px;
+    color: #818cf8; font-size: 1.1rem; font-weight: 600;
+    text-decoration: none; margin-top: 16px;
+    transition: color 0.2s;
+  }
+  .contact-email:hover{color:#a5b4fc}
+  .contact-note{
+    margin-top: 20px;
+    font-size: 0.85rem; color: #71717a;
+  }
+
+  /* === FOOTER === */
+  footer{
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center; padding: 32px 24px;
+    font-size: 0.8rem; color: #52525b;
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 640px){
+    .nav-links{gap:18px}
+    .nav-links a{font-size:0.8rem}
+    section{padding: 64px 20px}
+    .hero{padding-top:100px;padding-bottom:60px;min-height:auto}
+    .services-grid{grid-template-columns:1fr}
+    .contact-card{padding:28px}
+    .hero-cta{flex-direction:column}
+    .btn-primary,.btn-secondary{justify-content:center}
+  }
+
+  /* === UTILITY === */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+</head>
+<body>
+
+<div class="ambient-glow-1"></div>
+<div class="ambient-glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Nigel</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span> Available for freelance
+  </div>
+  <h1>AI/ML Engineer<br>&amp; <span>Product Leader</span></h1>
+  <p class="hero-subtitle">
+    CPO at an AI application company. I build production-grade AI systems,
+    craft product strategy for early-stage startups, and help companies bridge
+    into the Chinese market. Let's build something exceptional.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Work with me
+    </a>
+    <a href="#services" class="btn-secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      View services
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Services</div>
+  <h2 class="section-title">What I can do for you</h2>
+  <p class="section-desc">
+    High-impact engineering and strategy services for startups and
+    enterprises. Clear pricing, no surprises.
+  </p>
+
+  <div class="services-grid">
+
+    <!-- Service 1 -->
+    <div class="service-card">
+      <div class="service-icon icon-purple">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <h3>AI/LLM Integration</h3>
+      <div class="price">$80–150/hr</div>
+      <p>Custom ChatGPT and Claude API integrations, RAG pipelines, AI automation workflows, and fine-tuned model deployment for your product.</p>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card">
+      <div class="service-icon icon-blue">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+      <h3>Technical Writing</h3>
+      <div class="price">$0.25–0.50/word</div>
+      <p>Deep-dive technical articles, API documentation, whitepapers, and thought leadership pieces on AI/ML topics that establish authority.</p>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card">
+      <div class="service-icon icon-emerald">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <h3>Product Strategy</h3>
+      <div class="price">$150–250/hr</div>
+      <p>Fractional CPO for early-stage AI startups. Product-market fit analysis, GTM strategy, roadmap design, and investor-ready positioning.</p>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="service-card">
+      <div class="service-icon icon-amber">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>China Market Bridge</h3>
+      <div class="price">$60–100/hr</div>
+      <p>Market entry strategy for Western companies. Localization, WeChat ecosystem integration, regulatory navigation, and cultural adaptation.</p>
+    </div>
+
+    <!-- Service 5 -->
+    <div class="service-card">
+      <div class="service-icon icon-rose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>Full-Stack AI MVPs</h3>
+      <div class="price">$5k–15k/project</div>
+      <p>End-to-end AI-powered web applications. From concept and design through development and deployment — ship a working product fast.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills &amp; Stack</div>
+  <h2 class="section-title">What I bring to the table</h2>
+  <p class="section-desc">
+    Deep technical expertise paired with product leadership — I speak
+    engineering and business fluently.
+  </p>
+  <div class="skills-cloud">
+    <span class="skill-tag">AI/ML</span>
+    <span class="skill-tag">LLM Integration</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">TypeScript</span>
+    <span class="skill-tag">React</span>
+    <span class="skill-tag">Next.js</span>
+    <span class="skill-tag">RAG</span>
+    <span class="skill-tag">LangChain</span>
+    <span class="skill-tag">Vector Databases</span>
+    <span class="skill-tag">Product Strategy</span>
+    <span class="skill-tag">Technical Writing</span>
+    <span class="skill-tag">API Design</span>
+    <span class="skill-tag">System Architecture</span>
+    <span class="skill-tag">Prompt Engineering</span>
+    <span class="skill-tag">Go-to-Market</span>
+    <span class="skill-tag">China Market</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p class="section-desc">
+    Reach out with your project details, timeline, and budget. I typically
+    respond within 24 hours.
+  </p>
+  <div class="contact-card">
+    <p><strong style="color:#fafafa">Nigel</strong></p>
+    <p>AI/ML Engineer &amp; Product Leader</p>
+    <a href="mailto:nigel.cn@gmail.com" class="contact-email">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      nigel.cn@gmail.com
+    </a>
+    <p style="margin-top:12px">
+      <a href="https://github.com/iamnigellee" target="_blank" rel="noopener" style="color:#a1a1aa;text-decoration:none;font-size:0.9rem">
+        github.com/iamnigellee
+      </a>
+    </p>
+    <p class="contact-note">
+      Available for freelance engagements. Reddit DM also welcome — find me on r/forhire.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 Nigel. All rights reserved.
+</footer>
+
+</body>
+</html>
